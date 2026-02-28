@@ -1,0 +1,394 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Face Declarations ─────────────────────────────── */
+/* Using system-available serif for Playfair Display equivalent */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* ── Radius ── */
+    --radius: 0.75rem;
+
+    /* ── Café Brand Colors (raw L C H for oklch()) ── */
+    /* Coffee Brown: #6F4E37 → oklch(0.42 0.09 50) */
+    --cafe-primary: #6F4E37;
+    --cafe-secondary: #3E2723;
+    --cafe-accent: #D7CCC8;
+    --cafe-bg: #F5F5DC;
+    --cafe-gold: #C0A080;
+    --cafe-cream: #FFF8F0;
+    --cafe-dark: #1A0F0A;
+    --cafe-text: #2D1B12;
+    --cafe-muted: #8B6B5A;
+
+    /* ── OKLCH Semantic Tokens ── */
+    /* background: warm cream #F5F5DC */
+    --background: 0.958 0.018 88;
+    /* foreground: dark brown #2D1B12 */
+    --foreground: 0.22 0.038 46;
+
+    /* card: soft cream */
+    --card: 0.975 0.012 85;
+    --card-foreground: 0.22 0.038 46;
+
+    /* popover */
+    --popover: 0.975 0.012 85;
+    --popover-foreground: 0.22 0.038 46;
+
+    /* primary: coffee brown #6F4E37 */
+    --primary: 0.42 0.075 48;
+    --primary-foreground: 0.97 0.01 85;
+
+    /* secondary: dark brown #3E2723 */
+    --secondary: 0.28 0.06 42;
+    --secondary-foreground: 0.97 0.01 85;
+
+    /* muted: warm light */
+    --muted: 0.93 0.02 80;
+    --muted-foreground: 0.52 0.055 50;
+
+    /* accent: light cream #D7CCC8 */
+    --accent: 0.87 0.022 70;
+    --accent-foreground: 0.22 0.038 46;
+
+    /* destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* border */
+    --border: 0.84 0.03 68;
+
+    /* input */
+    --input: 0.84 0.03 68;
+
+    /* ring: gold */
+    --ring: 0.65 0.085 60;
+
+    /* charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* sidebar */
+    --sidebar: 0.975 0.012 85;
+    --sidebar-foreground: 0.22 0.038 46;
+    --sidebar-primary: 0.42 0.075 48;
+    --sidebar-primary-foreground: 0.97 0.01 85;
+    --sidebar-accent: 0.93 0.02 80;
+    --sidebar-accent-foreground: 0.22 0.038 46;
+    --sidebar-border: 0.84 0.03 68;
+    --sidebar-ring: 0.65 0.085 60;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cafe-bg);
+    color: var(--cafe-text);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────────────── */
+@layer utilities {
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-poppins {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .text-cafe-primary { color: var(--cafe-primary); }
+  .text-cafe-secondary { color: var(--cafe-secondary); }
+  .text-cafe-gold { color: var(--cafe-gold); }
+  .text-cafe-muted { color: var(--cafe-muted); }
+  .text-cafe-cream { color: var(--cafe-cream); }
+
+  .bg-cafe-primary { background-color: var(--cafe-primary); }
+  .bg-cafe-secondary { background-color: var(--cafe-secondary); }
+  .bg-cafe-accent { background-color: var(--cafe-accent); }
+  .bg-cafe-bg { background-color: var(--cafe-bg); }
+  .bg-cafe-gold { background-color: var(--cafe-gold); }
+  .bg-cafe-cream { background-color: var(--cafe-cream); }
+  .bg-cafe-dark { background-color: var(--cafe-dark); }
+
+  .border-cafe-primary { border-color: var(--cafe-primary); }
+  .border-cafe-gold { border-color: var(--cafe-gold); }
+  .border-cafe-accent { border-color: var(--cafe-accent); }
+}
+
+/* ─── Global Component Styles ────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300;
+    background-color: var(--cafe-primary);
+    color: var(--cafe-cream);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 15px rgba(111, 78, 55, 0.3);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--cafe-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(111, 78, 55, 0.4);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-semibold transition-all duration-300;
+    background-color: transparent;
+    color: var(--cafe-cream);
+    border: 2px solid var(--cafe-cream);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--cafe-cream);
+    color: var(--cafe-secondary);
+    transform: translateY(-2px);
+  }
+
+  .section-title {
+    @apply text-center mb-3;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--cafe-secondary);
+  }
+
+  .section-subtitle {
+    @apply text-center mb-12;
+    font-family: 'Poppins', sans-serif;
+    color: var(--cafe-muted);
+    font-size: 1rem;
+  }
+
+  .section-divider {
+    @apply flex justify-center mb-10;
+  }
+
+  .section-divider::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(to right, var(--cafe-primary), var(--cafe-gold));
+    border-radius: 2px;
+  }
+
+  .card-cafe {
+    background-color: var(--cafe-cream);
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(62, 39, 35, 0.08);
+    border: 1px solid rgba(215, 204, 200, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .card-cafe:hover {
+    box-shadow: 0 8px 30px rgba(62, 39, 35, 0.15);
+    transform: translateY(-4px);
+  }
+
+  /* Nav link style */
+  .nav-link {
+    @apply relative font-poppins font-medium transition-colors duration-200;
+    color: var(--cafe-secondary);
+    font-size: 0.9rem;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--cafe-primary);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link:hover {
+    color: var(--cafe-primary);
+  }
+
+  /* Menu tab buttons */
+  .tab-btn {
+    @apply px-4 py-2 rounded-full font-medium transition-all duration-200;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    color: var(--cafe-muted);
+    border: 1.5px solid transparent;
+    background-color: transparent;
+  }
+
+  .tab-btn:hover {
+    color: var(--cafe-primary);
+    border-color: var(--cafe-accent);
+  }
+
+  .tab-btn.active {
+    background-color: var(--cafe-primary);
+    color: var(--cafe-cream);
+    border-color: var(--cafe-primary);
+  }
+
+  /* Toast */
+  .toast {
+    @apply fixed z-50 flex items-center gap-3 px-5 py-3.5 rounded-xl shadow-xl;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.875rem;
+    animation: slideInRight 0.3s ease-out;
+    min-width: 280px;
+    max-width: 380px;
+  }
+
+  .toast-success {
+    background-color: #2d5a27;
+    color: white;
+  }
+
+  .toast-error {
+    background-color: #7f1d1d;
+    color: white;
+  }
+
+  .toast-info {
+    background-color: var(--cafe-secondary);
+    color: var(--cafe-cream);
+  }
+}
+
+/* ─── Keyframe Animations ────────────────────────────────── */
+@keyframes slideInRight {
+  from { transform: translateX(120%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInHero {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+.animate-hero { animation: fadeInHero 0.9s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.4s ease-out forwards; }
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, var(--cafe-accent) 25%, #ede5e0 50%, var(--cafe-accent) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 0.5rem;
+}
+
+/* Cart drawer */
+.cart-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 15, 10, 0.5);
+  z-index: 40;
+  backdrop-filter: blur(2px);
+}
+
+.cart-drawer {
+  position: fixed;
+  right: 0;
+  top: 0;
+  height: 100vh;
+  width: min(420px, 100vw);
+  background-color: var(--cafe-cream);
+  z-index: 50;
+  box-shadow: -8px 0 40px rgba(62, 39, 35, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Invoice print styles */
+@media print {
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  body { background: white; }
+  .invoice-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Gallery hover */
+.gallery-item {
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.gallery-item img {
+  transition: transform 0.5s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cafe-accent); }
+::-webkit-scrollbar-thumb { background: var(--cafe-primary); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cafe-secondary); }
+
+/* Smooth section transition */
+section {
+  transition: background-color 0.3s ease;
+}
+
+/* Focus visible rings */
+:focus-visible {
+  outline: 2px solid var(--cafe-primary);
+  outline-offset: 2px;
+}
